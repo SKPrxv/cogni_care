@@ -12,13 +12,11 @@ const PatternRecognition: React.FC<PatternRecognitionProps> = ({ onClose, onGame
     const [options, setOptions] = useState<number[][]>([]);
     const [correctOption, setCorrectOption] = useState(0);
     const [level, setLevel] = useState(1);
-    const [round, setRound] = useState(1);
     const [score, setScore] = useState(0);
-    const maxRounds = 5;
     const [time, setTime] = useState(0);
     const [gameStarted, setGameStarted] = useState(false);
     const [gameCompleted, setGameCompleted] = useState(false);
-    const [feedback, setFeedback] = useState<{show: boolean, correct: boolean}>({show: false, correct: false});
+    const [feedback, setFeedback] = useState<{ show: boolean, correct: boolean }>({ show: false, correct: false });
 
     const gridSize = 2; // 2x2 grid, 4 tiles
     const colors = ['#FFC107', '#2196F3', '#4CAF50', '#FF5722']; // Yellow, Blue, Green, Red
@@ -69,17 +67,17 @@ const PatternRecognition: React.FC<PatternRecognitionProps> = ({ onClose, onGame
         setCorrectOption(opts.findIndex(p => JSON.stringify(p) === JSON.stringify(target)));
         setGameStarted(true);
         setGameCompleted(false);
-        setFeedback({show: false, correct: false});
+        setFeedback({ show: false, correct: false });
     };
 
     const handleOptionClick = (optionIndex: number) => {
         if (gameCompleted) return;
 
         const isCorrect = optionIndex === correctOption;
-        setFeedback({show: true, correct: isCorrect});
+        setFeedback({ show: true, correct: isCorrect });
 
         if (isCorrect) {
-            setFeedback({show: true, correct: isCorrect});
+            setFeedback({ show: true, correct: isCorrect });
             const newScore = score + level * 10;
             setScore(newScore);
             if (level >= 5) {
@@ -118,7 +116,7 @@ const PatternRecognition: React.FC<PatternRecognitionProps> = ({ onClose, onGame
         return () => clearInterval(timer);
     }, [gameStarted, gameCompleted]);
 
-    const calculateScore = (level: number, time: number, score: number): number => {
+    const calculateScore = (_level: number, time: number, score: number): number => {
         const timePenalty = Math.floor(time / 10);
         return Math.max(50, score - timePenalty);
     };

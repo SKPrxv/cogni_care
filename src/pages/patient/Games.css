@@ -724,3 +724,4 @@
 .speed-memory-card.matched {
     box-shadow: 0 0 0 3px var(--success), var(--shadow-glow);
     animation: matchPulse 0.6s ease-out;
+}

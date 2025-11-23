@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, RotateCcw, Check } from 'lucide-react';
+import { X, RotateCcw } from 'lucide-react';
 
 interface LogicPuzzleProps {
     onClose: () => void;
@@ -7,7 +7,7 @@ interface LogicPuzzleProps {
 }
 
 // Memory Sequence Game: Repeat the sequence by clicking the colored tiles in the same order
-const LogicPuzzle: React.FC<LogicPuzzleProps> = ({ onClose, onGameComplete }) => {
+const LogicPuzzle: React.FC<LogicPuzzleProps> = ({ onClose }) => {
     const [sequence, setSequence] = useState<number[]>([]);
     const [playerSequence, setPlayerSequence] = useState<number[]>([]);
     const [level, setLevel] = useState(1);
@@ -103,12 +103,7 @@ const LogicPuzzle: React.FC<LogicPuzzleProps> = ({ onClose, onGameComplete }) =>
         return () => clearInterval(timer);
     }, [gameStarted, gameCompleted]);
 
-    const calculateScore = (level: number, time: number): number => {
-        const baseScore = 200;
-        const levelBonus = level * 20;
-        const timePenalty = Math.floor(time / 10);
-        return Math.max(50, baseScore + levelBonus - timePenalty);
-    };
+
 
     const formatTime = (seconds: number) => {
         const mins = Math.floor(seconds / 60);
